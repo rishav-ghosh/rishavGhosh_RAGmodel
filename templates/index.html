@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise RAG Chatbot Demo</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h2 class="dashboard-title">🔬 High-Performance RAG System Diagnostics</h2>
+
+    <div class="dashboard">
+        
+        <div class="panel">
+            <h2>User Chat Interface</h2>
+            <p class="panel-subtitle">Submit live queries to evaluate the precomputed vector store indexes.</p>
+            
+            <textarea id="question" placeholder="Ask a targeted question about the ingested materials..."></textarea>
+            <br>
+            <button onclick="executeRAGQuery()">Submit Query</button>
+
+            <hr class="panel-divider">
+
+            <h2>Synthesized Response</h2>
+            <div id="latency-placeholder"></div>
+            <div id="answer-content">
+                <p class="placeholder-text">Awaiting query submittal...</p>
+            </div>
+            
+            <h3 style="margin-top: 25px;">Verified Citations</h3>
+            <div id="citations-content"></div>
+        </div>
+
+        <div class="panel">
+            <h2>Retrieval Visualization (Top-K Matches)</h2>
+            <p class="panel-subtitle">Real-time output displaying the structural context blocks fetched via the ANN HNSW Index.</p>
+            
+            <div id="chunks-visualization">
+                <p class="placeholder-text">No current search traces to display.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        async function executeRAGQuery() {
+            const queryText = document.getElementById('question').value;
+            const answerContent = document.getElementById('answer-content');
+            const latencyPlaceholder = document.getElementById('latency-placeholder');
+            const citationsContent = document.getElementById('citations-content');
+            const chunksVisualizer = document.getElementById('chunks-visualization');
+
+            if (!queryText.trim()) return;
+
+            answerContent.innerHTML = "<p class='loading-text'>Running vector search & streaming context to LLM...</p>";
+            chunksVisualizer.innerHTML = "<p class='loading-text'>Interrogating ANN index structure...</p>";
+            latencyPlaceholder.innerHTML = "";
+            citationsContent.innerHTML = "";
+
+            try {
+                
+                const res = await fetch('/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question: queryText })
+                });
+                const data = await res.json();
+
+                
+                const latencySec = (data.latency_ms / 1000).toFixed(2);
+                let badgeClass = "metrics-badge";
+                if (latencySec > 5.0) badgeClass += " warn"; 
+                
+                latencyPlaceholder.innerHTML = `<span class="${badgeClass}">⏱️ End-to-End Latency: ${latencySec}s (${data.latency_ms} ms)</span>`;
+
+                
+                answerContent.innerHTML = `<p>${data.answer}</p>`;
+
+                
+                if (data.sources && data.sources.length > 0) {
+                    citationsContent.innerHTML = data.sources.map(s => 
+                        `<span class='source-tag'>📄 ${s.pdf} (Page ${s.page})</span>`
+                    ).join('');
+                } else {
+                    citationsContent.innerHTML = "<p class='placeholder-text' style='font-size: 13px;'>No direct citations found.</p>";
+                }
+
+                if (data.chunks && data.chunks.length > 0) {
+                    chunksVisualizer.innerHTML = data.chunks.map(c => `
+                        <div class="chunk-card">
+                            <strong>[Chunk #${c.rank}] - Vector Relevance Score Candidate</strong>
+                            <p class="chunk-text">"${c.text.substring(0, 400)}..."</p>
+                            <div class="chunk-meta">Source: ${c.source_file} | Page Match: ${c.source_page}</div>
+                        </div>
+                    `).join('');
+                } else {
+                    chunksVisualizer.innerHTML = "<p class='error-text'>No structural documents matching vector space parameters found.</p>";
+                }
+
+            } catch (err) {
+                answerContent.innerHTML = "<p class='error-text'>Critical error communicating with the local inference pipeline.</p>";
+                chunksVisualizer.innerHTML = "";
+            }
+        }
+    </script>
+</body>
+</html>

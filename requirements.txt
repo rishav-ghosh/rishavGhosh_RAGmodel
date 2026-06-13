@@ -1,0 +1,13 @@
+flask
+pymupdf
+pytesseract
+pillow
+
+langchain
+langchain-core
+langchain-classic
+langchain-ollama
+langchain-chroma
+langchain-text-splitters
+
+chromadb

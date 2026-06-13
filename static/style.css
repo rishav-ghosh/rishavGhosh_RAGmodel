@@ -1,0 +1,142 @@
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0f172a;
+    color: #f8fafc;
+    margin: 0;
+    padding: 30px;
+}
+
+.dashboard-title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #fff;
+}
+
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    max-width: 1600px;
+    margin: auto;
+}
+
+
+.panel {
+    background-color: #1e293b;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    border: 1px solid #334155;
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+    color: #38bdf8;
+}
+
+.panel-subtitle {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.panel-divider {
+    border: 0;
+    border-top: 1px solid #334155;
+    margin: 25px 0;
+}
+
+textarea {
+    width: 100%;
+    height: 110px;
+    background-color: #0f172a;
+    color: #fff;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    padding: 12px;
+    box-sizing: border-box;
+    font-size: 15px;
+    resize: none;
+}
+
+button {
+    background-color: #0284c7;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+    margin-top: 10px;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background-color: #0369a1;
+}
+
+
+.metrics-badge {
+    display: inline-block;
+    background-color: #16a34a; 
+    color: white;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.metrics-badge.warn {
+    background-color: #dc2626; 
+}
+
+
+.chunk-card {
+    background-color: #0f172a;
+    border-left: 4px solid #38bdf8;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 0 6px 6px 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.chunk-text {
+    margin: 8px 0 0 0;
+    color: #cbd5e1;
+}
+
+.chunk-meta {
+    font-weight: bold;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+
+.source-tag {
+    display: inline-block;
+    background-color: #334155;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    margin-right: 5px;
+    margin-top: 5px;
+    border: 1px solid #475569;
+}
+
+.placeholder-text {
+    color: #64748b;
+    font-style: italic;
+}
+
+.loading-text {
+    color: #94a3b8;
+}
+
+.error-text {
+    color: #dc2626;
+}
